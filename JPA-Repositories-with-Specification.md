@@ -7,7 +7,7 @@ Tech Stack:
 * hibernate & hibernate metamodel generator
 * postgresql
 * hibernate-c3p0
-* mapstruct (for model conversion)
+* mapstruct (for model transformation)
 * log4j2 (slf4j impl)
 * project lombok
 
