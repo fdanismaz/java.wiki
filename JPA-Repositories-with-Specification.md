@@ -13,7 +13,7 @@ Tech Stack:
 
 This is a ready-to-use Maven Java project template with the libraries listed above. 
 
-### Problems Solved
+## Problems Solved
 * ORM with hibernate
 * Logging with Slf4j with Log4J2
 * Monitoring entities with Spring Data and AuditorAware (@CreatedBy, @CreatedDate, @LastModifiedBy, @LastModifiedDate)
@@ -21,3 +21,19 @@ This is a ready-to-use Maven Java project template with the libraries listed abo
 * Model mapping (without reflection) with MapStruct
 * Passing LocalDate & LocalDateTime from Client to an endpoint (jackson-datatype-jsr310.jar needed for this)
 * Using JPA specification API instead of writing Query
+
+### Passing LocalDate & LocalDateTime from Client to Controller
+Steps:
+1. Add the following dependency:
+```
+<dependency>
+	<groupId>com.fasterxml.jackson.datatype</groupId>
+	<artifactId>jackson-datatype-jsr310</artifactId>
+</dependency>
+```
+2. Add @JsonFormat to your LocalDate / LocalDateTime field
+```
+@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd.MM.yyyy")
+private LocalDate birthdate;
+```
+You are ready to go.
