@@ -1,4 +1,4 @@
-Source Folder: /java/jms
+Source Folder: [jms](https://github.com/fdanismaz/java/tree/master/jms)
 
 Tech Stack:
 * Spring Boot
