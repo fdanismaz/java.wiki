@@ -20,3 +20,4 @@ This is a ready-to-use Maven Java project template with the libraries listed abo
 * Connection pooling C3P0
 * Model mapping (without reflection) with MapStruct
 * Passing LocalDate & LocalDateTime from Client to an endpoint (jackson-datatype-jsr310.jar needed for this)
+* Using JPA specification API instead of writing Query
