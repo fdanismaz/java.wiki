@@ -1,4 +1,4 @@
-Source Folder: /java/jms
+Source Folder: /java/jms-camel
 
 Tech Stack:
 * Spring Boot
