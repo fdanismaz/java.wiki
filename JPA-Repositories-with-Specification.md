@@ -1,4 +1,4 @@
-Source Folder: /java/jpa-specification
+Source Folder: [jpa-specification](https://github.com/fdanismaz/java/tree/master/jpa-specification)
 
 Tech Stack:
 * spring-boot
