@@ -4,6 +4,8 @@ Tech Stack:
 * Spring Boot
 * Apache ActiveMQ
 * Apache Camel
+* log4j2 (slf4j impl)
+* project lombok
 
 This is a ready-to-use Maven Java project template with the above tech stack.
 
