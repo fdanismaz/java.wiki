@@ -1,1 +1,1 @@
-[Home](/home)
+[Home](/fdanismaz/java/wiki)
