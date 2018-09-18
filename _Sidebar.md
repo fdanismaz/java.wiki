@@ -2,3 +2,4 @@
 * [JPA Specification](/fdanismaz/java/wiki/JPA-Repositories-with-Specification)
 * [JMS with Spring Boot](/fdanismaz/java/wiki/JMS-with-Spring-Boot)
 * [JMS with Spring Boot & Apache Camel](/fdanismaz/java/wiki/JMS-with-Spring-Boot-&-Apache-Camel)
+* [Caching with Spring Boot & Redis](/fdanismaz/java/wiki/Caching-with-Spring-Boot-&-Redis)
