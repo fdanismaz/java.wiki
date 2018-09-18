@@ -1,4 +1,4 @@
-Source Folder: [redis](https://github.com/fdanismaz/java/tree/master/redis)
+Source Folder: [Caching with Redis](https://github.com/fdanismaz/java/tree/master/caching)
 
 Tech Stack:
 * spring-boot
