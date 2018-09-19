@@ -28,4 +28,15 @@ This is a ready-to-use Maven Java project template with the libraries listed abo
   - Lettuce is built in netty and connection instances can be shared across multiple threads
 
 **Redis Cache Manager**
+In spring boot, RedisCacheManager is autoconfigured:
+
+* Spring cache configurations using "spring.cache.*"" property
+* redis cache configurations using "spring.cache.redis.*" property
+
+**NOTE**: All default configurations of Spring-Boot are in the files:
+```
+spring-configuration-metadata.json
+additional-spring-configuration-metadata.json
+```
+
 
