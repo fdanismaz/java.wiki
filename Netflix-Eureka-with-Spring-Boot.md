@@ -1,4 +1,4 @@
-Source Folder: [netflix-eureka](https://github.com/fdanismaz/java/tree/master/eureka)
+Source Folder: [eureka](https://github.com/fdanismaz/java/tree/master/eureka)
 
 Tech Stack:
 * spring-boot
