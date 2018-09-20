@@ -31,10 +31,12 @@ This is a sample project demonstrating a resilient backend with Netflix Hystrix 
       * The main request handler reads requested data from cache
 
 
-This architecture will return null in cases:
+
+### This architecture will return null in cases:
 * If the REST endpoint is not available AND (there is no related data in the cache related OR cache is not available)
 
-It will return data on the other hand:
+
+### It will return data on the other hand:
 * If the REST endpoint is available (whether or not the cache is avaible)
 * If the REST endpoint is not available but the requested data exists in the cache
 
