@@ -26,9 +26,9 @@ This is a sample project demonstrating a resilient backend with Netflix Hystrix 
     * Main request handler calls the other service
     * The other service is not available
     * Main request handler looks to the cache
+    * The main request handler reads requested data from cache
       * What if the external cache system is not available?
         * The main request handler fails silent and returns null
-      * The main request handler reads requested data from cache
 
 
 
