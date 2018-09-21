@@ -20,8 +20,8 @@ This is a sample project demonstrating a resilient backend with Netflix Hystrix 
   * The other service responds successfully.
   * Main request handler puts the response to REDIS in case the other service might not be available in the future
     * What if the external cache system is not available?
-      * The main request handler fails silent and the response is not cached
-      * Main request handler returns response
+      * The response is not cached
+      * Main request handler returns response.
   * What if the other service is down?
     * Main request handler calls the other service
     * The other service is not available
