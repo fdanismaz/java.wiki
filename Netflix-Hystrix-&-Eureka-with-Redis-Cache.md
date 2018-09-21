@@ -33,7 +33,7 @@ This is a sample project demonstrating a resilient backend with Netflix Hystrix 
 
 
 ### This architecture will return null in cases:
-* If the REST endpoint is not available AND (there is no related data in the cache related OR cache is not available)
+* If the REST endpoint is not available AND (there is no related data in the cache OR cache is not available)
 
 
 ### It will return data on the other hand:
