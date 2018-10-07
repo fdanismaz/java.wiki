@@ -176,21 +176,18 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
     }
 
     @Override
-    protected void configure(AuthenticationManagerBuilder auth) throws Exception {
-        auth.authenticationProvider(this.authenticationProvider());
-    }
-
-    @Override
     protected void configure(HttpSecurity http) throws Exception {
         http.authorizeRequests()
                 .anyRequest().authenticated()
                 .and()
-                    .httpBasic();
+                    .httpBasic()
+                .and()
+                    .formLogin().permitAll();
     }
 }
 ```
 
-Now, we can test our application again. If you are using your browser, you will be prompted to enter your credentials. Notice that our `validateCredentials` method always returns true for now meaning that you will be authenticated regardless of your credentials. If you are using a REST client like POSTMAN, just choose `Basic Authentication` as the authentication method instead of `No Auth`.
+Now, we can test our application again. If you are using your browser, you will be prompted to enter your credentials. Notice that our `validateCredentials` method always returns true for now, meaning that you will be authenticated regardless of your credentials. If you are using a REST client like POSTMAN, just choose `Basic Authentication` as the authentication method instead of `No Auth`.
 
 The next step is integrating our database so that our `validateCredentials` method will be able to query the user table.
 
@@ -507,7 +504,7 @@ Now we've achieved our second goal which was to activate Spring Security and val
 
 Add a user to the database and try again with the credentials you put into the `users` table! You should be able to access the resource.
 
-The problem with this approach is that, once your application crashes the sessions will be dead in the security context. All the users will need to authenticate again. Try it for yourself. 
+The problem with this approach is that once your application crashes the sessions in the security context will be dead. All the users will need to authenticate again. Try it for yourself. 
 
 Test Steps:
 * Put a breakpoint into the `authenticate` method of your authentication provider class.
@@ -531,21 +528,15 @@ Test Steps:
 ```
 * Refresh the page. This time you should not be prompted for the credentials and the execution flow will not hit the breakpoint because the user is already authenticated and the session is still alive.
 
-* Don't close your browser, restart the application and try to access the same resource. Again you will not be prompted for the credentials because your cookie already has it. 
-  - Open the network tab of your browser's developer tools
-  - Refresh the page (send the same request again)
-  - Click on the `customer` request and notice the `Authorization: Basic ZmRhbmlzbWF6OjEyMzQ1Ng==` in the Request Headers.
-  - This `ZmRhbmlzbWF6OjEyMzQ1Ng==` code is not an encrypted hash value. It is just encoded with Base64 and can easily be decoded. Just google `decode base64` and decode the value. You see your credentials are not actually hidden and we will come to that. For now the point is the browser already has your credentials and does not need to ask you again. 
+* Don't close your browser, restart the application and try to access the same resource again. This time you will be prompted for credentials and the execution flow will hit the breakpoint.
 
-* However, the execution flow will hit the breakpoint again because even if the browser has your credentials, there is no corresponding session at the backend (since you've restarted the application) and therefore, the `authenticate` method will be executed again.
+You might ask that is that really a problem. Actually it is. Think of a case that you want to scale your application up and down based on the load. Whenever a new instance of your application is created and the new requests are directed to that, a new different session will be created for each user.
 
-You might ask that is that really a problem. Actually it is. Think of a case that you want to scale your application up and down based on the load. When a new instance of your application is created and the new requests are directed to that, a new different session will be created for each user in that instance.
-
-What if we can share the session accross applications?
+What if we can share the session across applications?
 
 
 # 3. Bringing Spring Session into Play
-In this section, we will use Spring Session backed by Redis instead of HttpSession so that the session will still be alive even if the application crashes (until session timeout). 
+In this section, we will use Spring Session backed by REDIS instead of HttpSession so that the session will still be alive even if the application crashes (until session timeout). 
 
 Source Folder: [simple-auth](https://github.com/fdanismaz/java/tree/master/stateless-auth/spring-session-auth)
 
@@ -580,8 +571,19 @@ spring:
 server:
   servlet:
     session:
-      timeout: 60 # If suffix is not specified, seconds will be used
+      timeout: 60 # If a suffix is not specified, seconds will be used
 
 ```
+
+That's it. Adding necessary dependencies and configurations is all we need to do. Spring Boot will take care of the rest for us.
+
+Now we can test our application again:
+* Put a breakpoint into the `authenticate` method of your authentication provider class.
+* Navigate to http://localhost:8080/customer
+* You will be prompted for credentials. Enter valid credentials that you saved into the database. The execution will hit the breakpoint. Once you proceed, you should be able to access the resources.
+* Connect to your redis instance via redis-cli and list the keys with the `keys *` command. You should see the session keys in the result list.
+* Refresh the page in the browser. The browser will not ask for your credentials.
+* Restart the application and reload the page in the browser. Notice that the browser will still not ask for your credentials this time because the session is still alive in REDIS.
+* Delete the relevant session keys from your redis instance and try to reload the page again. This time you will see that you are not authenticated.
 
 # 3. Stateless Authentication with JWT
