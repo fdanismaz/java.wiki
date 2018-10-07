@@ -538,7 +538,7 @@ What if we can share the session across applications?
 # 3. Bringing Spring Session into Play
 In this section, we will use Spring Session backed by REDIS instead of HttpSession so that the session will still be alive even if the application crashes (until session timeout). 
 
-Source Folder: [simple-auth](https://github.com/fdanismaz/java/tree/master/stateless-auth/spring-session-auth)
+Source Folder: [spring-session-auth](https://github.com/fdanismaz/java/tree/master/stateless-auth/spring-session-auth)
 
 First, we need to create a REDIS instance. If you don't have one, you can easily and quickly create a docker container for it. [Official REDIS Docker Image](https://hub.docker.com/_/redis/)
 
