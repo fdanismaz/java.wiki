@@ -1,7 +1,6 @@
 Source Folder: [stateless-auth](https://github.com/fdanismaz/java/tree/master/stateless-auth)
 
 Tech Stack:
-
 * spring-boot
 * spring-mvc
 * spring-data
@@ -15,16 +14,12 @@ Tech Stack:
 * project lombok
 * JWT
 * spring-cloud-zuul
-* redis
+* REDIS
 
-This is a ready-to-use Maven Java project template with the libraries listed above.
+In this journey, we will start with a simple Spring Boot application without any security configuration containing only one REST controller. After that, we will activate Spring Security and validate credentials by querying the database. Once we've done with the basic authentication, we will integrate Spring Session backed by REDIS so that our sessions will be kept in REDIS. Finally, we will convert our security check mechanism to a stateless structure with JWT. 
 
-# 1. Simple Authentication with Plain Spring Security
-In this section, we will prevent unauthenticated access to protected resources with Spring Security. We will write an authentication provider which validates credentials via querying the relational database using ORM.
 
-Source Folder: [simple-auth](https://github.com/fdanismaz/java/tree/master/stateless-auth/simple-auth-service)
-
-## A Simple Spring Boot Application
+# 1. A Simple Web Application without Security
 We will start with creating a Spring Boot application with a simple REST controller and test it without any security considerations.
 
 * So, create your maven project and add the following dependencies:
@@ -90,7 +85,7 @@ public class CustomerController {
 }
 ```
 
-Now you can run your application and test it. You can use your browser, or any REST client like POSTMAN.
+Now you can run your application and test it. You can use your browser or any REST client like POSTMAN.
 
 When you call `http://localhost:8080/customer` you should get a list of customers.
 
@@ -111,8 +106,12 @@ When you call `http://localhost:8080/customer` you should get a list of customer
 ]
 ```
 
-## Spring Security
-The first step is completed. We now have a running Spring Boot application with a sample REST controller returning a list of customers. Now we can consider security issues. The next thing we will do is to add Spring Security and security configurations.
+The first step is completed. We now have a running Spring Boot application with a sample REST controller returning a list of customers. 
+
+# 2. Activating Spring Security
+In this section, we will prevent unauthenticated access to protected resources with Spring Security. We will write an authentication provider which validates credentials via querying the relational database using ORM.
+
+Source Folder: [simple-auth](https://github.com/fdanismaz/java/tree/master/stateless-auth/simple-auth-service)
 
 * Let's start with adding spring security dependency
 ```
@@ -164,7 +163,7 @@ public class DbAuthenticationProvider implements AuthenticationProvider {
 }
 ```
 
-We also need to register this authentication provider. To do that, we extend `WebSecurityConfigurerAdapter` and make some configurations:
+We also need to register this authentication provider so its authenticate method will be called automatically by the Spring Framework once the credentials are provided by the user. To do that, we extend `WebSecurityConfigurerAdapter` and make some configurations like the following:
 
 ```
 @Slf4j
@@ -191,9 +190,9 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 }
 ```
 
-Now, test your application again. If you are using your browser, you will be prompted to enter your credentials. Notice that our `validateCredentials` method always returns true so you will be authenticated regardless of your credentials. If you are using a REST client like POSTMAN, choose `Basic Authentication` as the authentication method instead of `No Auth`.
+Now, we can test our application again. If you are using your browser, you will be prompted to enter your credentials. Notice that our `validateCredentials` method always returns true for now meaning that you will be authenticated regardless of your credentials. If you are using a REST client like POSTMAN, just choose `Basic Authentication` as the authentication method instead of `No Auth`.
 
-The next step is integrating our database so that our `validateCredentials` method will be able to query database.
+The next step is integrating our database so that our `validateCredentials` method will be able to query the user table.
 
 Add the following dependencies:
 ```
@@ -213,11 +212,6 @@ Add the following dependencies:
 </dependency>
 
 <dependency>
-    <groupId>org.mapstruct</groupId>
-    <artifactId>mapstruct-jdk8</artifactId>
-</dependency>
-
-<dependency>
     <groupId>javax.xml.bind</groupId>
     <artifactId>jaxb-api</artifactId>
 </dependency>
@@ -225,44 +219,13 @@ Add the following dependencies:
 
 We'll use postgreSQL as a RDBMS server. If you don't have an instance, you can create a docker container easily. [Official PostgreSQL Docker Image](https://hub.docker.com/_/postgres/)
 
-MapStruct is a great library for transforming models. With simple annotations you can write very complex converters. Best part of MapStruct is it does not use reflection at runtime. It generates sources during build process instead.
+Hibernate c3p0, on the other hand, is a connection pool library for hibernate. 
 
-Hibernate c3p0 on the other hand is a connection pool library for hibernate. 
-
-We also need the following maven plugins for 
-* processing annotations of MapStruct and Lombok
-* adding generated sources into classpath
-* be able to use hibernate type-safe metamodel
+We also need the following maven plugin to be able to use hibernate type-safe metamodel while writing specifications.
 
 ```
 <build>
     <plugins>
-
-        <!-- MAVEN COMPILER PLUGIN -->
-        <plugin>
-            <groupId>org.apache.maven.plugins</groupId>
-            <artifactId>maven-compiler-plugin</artifactId>
-            <version>${maven.plugin.compiler.version}</version>
-            <configuration>
-                <source>${java-version}</source>
-                <target>${java-version}</target>
-                <encoding>UTF-8</encoding>
-
-                <annotationProcessorPaths>
-                    <path>
-                        <groupId>org.mapstruct</groupId>
-                        <artifactId>mapstruct-processor</artifactId>
-                        <version>${mapstruct.version}</version>
-                    </path>
-                    <path>
-                        <groupId>org.projectlombok</groupId>
-                        <artifactId>lombok</artifactId>
-                        <version>${lombok-version}</version>
-                    </path>
-                </annotationProcessorPaths>
-            </configuration>
-        </plugin>
-
         <!-- MAVEN ADD GENERATED-SOURCES TO CLASSPATH -->
         <plugin>
             <groupId>org.codehaus.mojo</groupId>
@@ -341,12 +304,12 @@ hibernate.c3p0.maxStatements             = 50
 hibernate.show_sql=true
 hibernate.format_sql=true
 hibernate.tablePrefix=none
-hibernate.hbm2ddl_auto=create
+hibernate.hbm2ddl_auto=update
 hibernate.entities_scan=com.fd
 hibernate.repositories_scan=com.fd
 ```
 
-We need to load this configuration:
+We need to load this configurations:
 ```
 @Configuration
 @PropertySource("database.properties")
@@ -492,8 +455,8 @@ The User Repository:
 public interface UserRepository extends GenericRepository<UserEntity> {
 }
 ```
+Yes, that's it. We don't need any custom query methods since we will use specifications like below:
 
-The User Specifications for querying database:
 ```
 public class UserSpecifications {
 
@@ -540,13 +503,85 @@ The SecurityConfig:
     }
 ```
 
+Now we've achieved our second goal which was to activate Spring Security and validate credentials via querying the database. You can run your application and look if everything is fine. Once you open `http://localhost:8080/customer` in your browser again you will be prompted for credentials. Note that, there is no user in the database (if you haven't added already) so that your authentication provider will fail to validate your credentials and you won't be able to access the resources. 
+
+Add a user to the database and try again with the credentials you put into the `users` table! You should be able to access the resource.
+
+The problem with this approach is that, once your application crashes the sessions will be dead in the security context. All the users will need to authenticate again. Try it for yourself. 
+
+Test Steps:
+* Put a breakpoint into the `authenticate` method of your authentication provider class.
+* Navigate to http://localhost:8080/customer
+* You will be prompted for credentials. Enter valid credentials that you saved into the database. The execution will hit the breakpoint. Once you proceed, you should be able to access the resources:
+```
+[
+    {
+        "id": "1",
+        "name": "john doe",
+        "company": "acme",
+        "birthdate": "1990-10-07"
+    },
+    {
+        "id": "2",
+        "name": "jane doe",
+        "company": "acme",
+        "birthdate": "1994-10-07"
+    }
+]
+```
+* Refresh the page. This time you should not be prompted for the credentials and the execution flow will not hit the breakpoint because the user is already authenticated and the session is still alive.
+
+* Don't close your browser, restart the application and try to access the same resource. Again you will not be prompted for the credentials because your cookie already has it. 
+  - Open the network tab of your browser's developer tools
+  - Refresh the page (send the same request again)
+  - Click on the `customer` request and notice the `Authorization: Basic ZmRhbmlzbWF6OjEyMzQ1Ng==` in the Request Headers.
+  - This `ZmRhbmlzbWF6OjEyMzQ1Ng==` code is not an encrypted hash value. It is just encoded with Base64 and can easily be decoded. Just google `decode base64` and decode the value. You see your credentials are not actually hidden and we will come to that. For now the point is the browser already has your credentials and does not need to ask you again. 
+
+* However, the execution flow will hit the breakpoint again because even if the browser has your credentials, there is no corresponding session at the backend (since you've restarted the application) and therefore, the `authenticate` method will be executed again.
+
+You might ask that is that really a problem. Actually it is. Think of a case that you want to scale your application up and down based on the load. When a new instance of your application is created and the new requests are directed to that, a new different session will be created for each user in that instance.
+
+What if we can share the session accross applications?
 
 
-
-
-
-# 2. Bringing Spring Session into Play
+# 3. Bringing Spring Session into Play
 In this section, we will use Spring Session backed by Redis instead of HttpSession so that the session will still be alive even if the application crashes (until session timeout). 
 
+Source Folder: [simple-auth](https://github.com/fdanismaz/java/tree/master/stateless-auth/spring-session-auth)
+
+First, we need to create a REDIS instance. If you don't have one, you can easily and quickly create a docker container for it. [Official REDIS Docker Image](https://hub.docker.com/_/redis/)
+
+Add the following dependencies:
+```
+<dependency>
+    <groupId>org.springframework.session</groupId>
+    <artifactId>spring-session-data-redis</artifactId>
+</dependency>
+
+<dependency>
+    <groupId>io.lettuce</groupId>
+    <artifactId>lettuce-core</artifactId>
+</dependency>
+```
+
+Make the following REDIS connection and Spring Session configurations:
+```
+spring:
+  redis:
+    host: localhost
+    port: 6379
+    #password:
+  session:
+    store-type: redis
+    redis:
+      flush-mode: on-save
+      namespace: spring:session
+
+server:
+  servlet:
+    session:
+      timeout: 60 # If suffix is not specified, seconds will be used
+
+```
 
 # 3. Stateless Authentication with JWT
