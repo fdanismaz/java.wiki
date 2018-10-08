@@ -236,3 +236,10 @@ You can test it for yourself. Just add some logs into the `customerList` handler
 > The dynamic filtering capability of Zuul allows us to find and isolate problems that would normally be difficult to locate among our large volume of requests. A filter can be written to route a specific customer or device to a separate API cluster for debugging.
 
 [Netflix Tech Blog - Zuul](https://medium.com/netflix-techblog/announcing-zuul-edge-service-in-the-cloud-ab3af5be08ee)
+
+## Zuul Filters
+Zuul filters can be used for:
+* logging
+* routing
+* ddos prevention
+* reverse proxying
