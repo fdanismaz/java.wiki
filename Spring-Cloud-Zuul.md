@@ -148,7 +148,7 @@ public class CustomerController {
 }
 ```
 
-You can run and test your customer service right now. You should be able to access with the `http://localhost:8090/api/customers` URL
+You can run and test your customer service right now. You should be able to access the customer list resource with the `http://localhost:8090/api/customers` URL
 
 Now, it is time to enable the Zuul Proxy
 
