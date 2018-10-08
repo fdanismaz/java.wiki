@@ -14,7 +14,7 @@ This is a ready-to-use Maven Java project template with the libraries listed abo
 In a microservices architecture it is typical to have many system components independent of each other. This brings problems like:
 * UI developers need to know the addresses of each microservice he/she needs to consume
 * CORS - Cross Origin Resource Sharing
-* Authentication
+* Multiple Authentication
 
 Zuul is used as an API gateway which receives all requests from the users and calls corresponding underlying microservices based on the configurations. With this architecture:
 * we won't have CORS issues
