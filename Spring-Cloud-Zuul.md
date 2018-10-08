@@ -69,7 +69,7 @@ public class App {
 ```
 
 ## The Customer Service
-The customer service is a standard Spring Boot application. The only difference is that the eureka-client is enabled. It registers itself to service registry on startup. 
+The customer service is a simple Spring Boot application. The only difference is that the eureka-client is enabled. It registers itself to the service registry on startup. 
 
 dependencies:
 ```
