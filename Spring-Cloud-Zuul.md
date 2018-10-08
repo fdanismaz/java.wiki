@@ -227,3 +227,5 @@ Now we are ready. Make sure that all three applications are running and then you
 
 # Load Balancing
 Zuul uses Netflix Ribbon to discover all the instances of a service from the Eureka Service Discovery Server. It automatically finds the physical locations of each service instance and redirects the requests to the actual services holding the resources to be accessed.
+
+You can test it for yourself. Just add some logs into the `customerList` handler method and start multiple instances of the customer service. Call the `http://localhost:8080/customer-service/api/customers` URL multiple times and see the logs of each instance to understand which one is called on each request.
