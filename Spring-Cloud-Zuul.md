@@ -12,7 +12,7 @@ This is a ready-to-use Maven Java project template with the libraries listed abo
 
 # What is Zuul and Why Do We Need It?
 In a microservices architecture it is typical to have many system components independent of each other. This brings problems like:
-* UI developers need to know the addresses of each microservice he/she needs to consume
+* UI developers need to know the addresses of each microservice they need to consume
 * CORS - Cross Origin Resource Sharing
 * Multiple Authentication
 
