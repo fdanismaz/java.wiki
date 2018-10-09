@@ -238,7 +238,7 @@ You can test it for yourself. Just add some logs into the `customerList` handler
 [Netflix Tech Blog - Zuul](https://medium.com/netflix-techblog/announcing-zuul-edge-service-in-the-cloud-ab3af5be08ee)
 
 ## Zuul Filters
-Zuul filters can be used for:
+Sample scenarios where Zuul filters can be used:
 * logging
 * routing
 * ddos prevention
