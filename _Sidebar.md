@@ -7,3 +7,4 @@
 * [Netflix Hystrix & Eureka with Redis Cache](/fdanismaz/java/wiki/Netflix-Hystrix-&-Eureka-with-Redis-Cache)
 * [Netflix Zuul](/fdanismaz/java/wiki/Spring-Cloud-Zuul)
 * [Road to Stateless Authentication](/fdanismaz/java/wiki/Road-to-Stateless-Authentication)
+* [Separating Unit & Integration Tests Execution Phases with Maven](/fdanismaz/java/wiki/Separating-Unit-&-Integration-Tests-Execution-Phases-with-Maven)
