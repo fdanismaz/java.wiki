@@ -9,7 +9,7 @@ Tech Stack:
 * CSRF Protection with Spring Security
 
 ## Outline
-Suppose that you have an application with protected resources, meaning that you want to prevent unauthorized access to it. So, you have decided to use Spring Security and configured it to protect your resources. Still, you're vulnerable to CSRF attacks. Here we'll see how with a working example.
+Suppose that you have an application with protected resources, meaning that you want to prevent unauthorized access to it. So, you have decided to use Spring Security and configured it to protect your resources. Still, you're vulnerable to CSRF attacks. Here I'll explain it how.
 
 1. Create an application with Spring Boot - The actual app
 2. Protect the resource against unauthorized access
