@@ -1,4 +1,4 @@
-Source Folder: [jpa-specification](https://github.com/fdanismaz/java/tree/master/jpa-specification)
+Source Folder: [csrf-protection](https://github.com/fdanismaz/java/tree/master/csrf-protection)
 
 Tech Stack:
 * spring-boot
