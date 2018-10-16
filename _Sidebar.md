@@ -8,3 +8,4 @@
 * [Netflix Zuul](/fdanismaz/java/wiki/Spring-Cloud-Zuul)
 * [Road to Stateless Authentication](/fdanismaz/java/wiki/Road-to-Stateless-Authentication)
 * [Separating Unit & Integration Tests Execution Phases with Maven](/fdanismaz/java/wiki/Separating-Unit-&-Integration-Tests-Execution-Phases-with-Maven)
+* [Basic CSRF Attack Simulation & Protection](/fdanismaz/java/wiki/Basic-CSRF-Attack-Simulation-&-Protection)
