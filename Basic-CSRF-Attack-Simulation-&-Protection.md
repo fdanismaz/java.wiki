@@ -4,26 +4,31 @@ Tech Stack:
 * spring-boot
 * spring-mvc
 * spring-security
+* thymeleaf
 
 ## Problems Solved
 * CSRF Protection with Spring Security
 
+Suppose that you have an application with protected resources, meaning that you want to prevent unauthorized access to it. So, you have decided to secure your resources to prevent unauthorize access but still, you're vulnerable to CSRF attacks. How?
+
+## A Sample Scenario
+1. You have an application with endpoints which you want to prevent unauthorized access. Therefore, you have secured your resources with server-side session management.
+2. You have a page including a form where your users submit data which results in the execution of a task
+3. There is an application prepared by an attacker in which he/she hides a similar form and a tricky button which submits it with default values in it
+4. A user of your system visits your app and logs in.
+5. The same user visits the application of the attacker and clicks the tricky button without being aware of what it actually does.
+
 ## Outline
-Suppose that you have an application with protected resources, meaning that you want to prevent unauthorized access to it. So, you have decided to use Spring Security and configured it to protect your resources. Still, you're vulnerable to CSRF attacks. Here I'll explain it how.
+1. Creating an application with Spring Boot - The actual application
+2. Protect the resource against unauthorized access with Spring Security
+3. Disable the CSRF protection of Spring Security (because it is enabled by default)
+4. Create another application with Spring Boot - The attacker's application
+5. Simulate a CSRF attack
+6. Enable the CSRF protection back and see the result.
 
-1. Create an application with Spring Boot - The actual app
-2. Protect the resource against unauthorized access
-3. Create another application with Spring Boot - The attacker app
-4. Simulate a CSRF attack
-
-## Scenario
-1. The attacker app has a link to the actual app's protected resource
-2. The user opens the actual app and logs in to the system.
-3. The user opens the attacker app (using the same browser) and clicks the tricky link (at this step as he/she is not aware what request being sent in the background)
-
-In this scenario the operation in the actual app will be executed because:
-* Your actual application will think that you have intentionally make that request
-* Your actual application will not ask for username and password because you are already authenticated
+Before enabling the CSRF protection, the attacker will succeed to make requests to your application because:
+* Your actual application will think that your user being attacked sent request intentionally
+* Your actual application will not prompt username and password since the user being attacked is actually authenticated
 
 ## The Actual App
 Dependencies:
@@ -116,12 +121,6 @@ public class AccountController {
 }
 ```
 
-application.yml
-```
-server:
-  port: 9090
-```
-
 The entry point:
 ```
 @SpringBootApplication
@@ -154,7 +153,7 @@ The account.html
 By default, csrf protection is enabled in Spring Security but we've closed it for demonstration purposes. 
 
 
-## The Attacker App
+## The Attacker's App
 Dependencies
 ```
 <dependency>
@@ -168,7 +167,7 @@ Dependencies
 </dependency>
 ```
 
-The Tricky Page Resource
+Controller rendering the tricky page
 ```
 @Controller
 @RequestMapping("/home")
@@ -197,12 +196,6 @@ The Tricky Page
 </html>
 ```
 
-application.yml
-```
-server:
-  port: 9095
-```
-
 The entry point:
 ```
 @SpringBootApplication
@@ -216,33 +209,35 @@ public class App {
 
 ## Test Steps
 1. Run the actual app
-2. Try to go to the protected resource. The browser will ask you for your username and password. Go ahead and login to the system.
+2. Try to go to the protected resource. The browser will ask you for username and password. Go ahead and login to the system
 3. Run the attacker app
 4. Open the attacker app's homepage. 
 5. Click on the Tricky button
 
-You'll see that the attacker app will successfully make a POST request to a protected resource in your actual app.
+You'll see that the attacker app will successfully make a POST request to the protected resource in your actual app.
 
 ## How To Prevent CSRF Attacks
-To enable CSRF protection:
+As I said before, Spring Security has built-in protection for CSRF attacks. So you need not do anything for your form posts. However, you need to add CSRF header before sending any AJAX request.
+
+For this example:
 1. Delete the line that disables csrf in the SecurityConfig class of the actual application.
-2. Change the account.html file in the actual application
+2. Change the account.html file in the actual application from:
 ```
 <form action="/account/transfer" method="post">
     <input type="submit" value="Transfer Money">
 </form>
 ```
-into 
+to 
 ```
 <form th:action="@{/account/transfer}" method="post">
     <input type="submit" value="Transfer Money">
 </form>
 ```
-Now, restart your applications and execute the same test scenario again. You will see that you will be able to use your actual application successfully but this time you will get an error when you click on the Tricky button.
+Now, restart your applications and execute the same test scenario again. You will be able to use your actual application successfully but this time you will get an error when you click on the Tricky button.
 
-### But, what is the difference?
-Open your actual application and inspect the account.html in the browser. You should see an hidden element like below in the `<form>` element:
+### But, what is the difference on the webpage?
+Open your actual application and inspect the account.html in the browser. You should see a hidden element like below inside your `<form>` element:
 ```
 <input type="hidden" name="_csrf" value="c621d314-e95f-4955-b4cb-355a00bc4464">
 ```
-Definitely, we didn't put any HTML code like this into our account.html. This is done during the server side rendering operation. There is no way, that the attacker app can know this UUID and can make a successful request to the actual application. 
+Definitely, we didn't put any HTML code like this into our account.html. This is done during the server side rendering operation. There is no way, that the attacker app can know this UUID and can make a successful request to the actual application. Therefore, you are now protected against CSRF attacks.
