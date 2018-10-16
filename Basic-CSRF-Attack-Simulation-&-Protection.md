@@ -13,7 +13,7 @@ Tech Stack:
 ## Outline
 Suppose that you have an application with protected resources, meaning that you want to prevent unauthorized access to it. So, you have decided to use Spring Security and configured it to protect your resources. Still, you're vulnerable to CSRF attacks. Here we'll see how with a working example.
 
-1. Create an application with Spring Boot - The actual application
+1. Create an application with Spring Boot - The actual app
 2. Protect the resource against unauthorized access
 3. Create another application with Spring Boot - The attacker app
 4. Simulate a CSRF attack
@@ -225,6 +225,20 @@ public class App {
 
 You'll see that the attacker app will successfully make a POST request to a protected resource in your actual app.
 
-## How Are We Gonne Prevent This
-
+## How To Prevent CSRF Attacks
+To enable CSRF protection:
+1. Delete the line that disables csrf in the SecurityConfig class of the actual application.
+2. Change the account.html file in the actual application
+```
+<form action="/account/transfer" method="post">
+    <input type="submit" value="Transfer Money">
+</form>
+```
+into 
+```
+<form th:action="@{/account/transfer}" method="post">
+    <input type="submit" value="Transfer Money">
+</form>
+```
+Now, restart 
 
