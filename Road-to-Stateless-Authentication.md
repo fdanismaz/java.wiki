@@ -536,9 +536,15 @@ What if we can share the session across applications?
 
 
 # 3. Bringing Spring Session into Play
-In this section, we will use Spring Session backed by REDIS instead of HttpSession so that the session will still be alive even if the application crashes (until session timeout). 
+In this section, we will use Spring Session backed by REDIS instead of HttpSession so that the session be shared among multiple applications and will still be alive even if the applications crash (until session timeout). 
 
 Source Folder: [spring-session-auth](https://github.com/fdanismaz/java/tree/master/stateless-auth/spring-session-auth)
+
+## Advantages of Spring Session
+* Spring Session has seamless integration with HttpSession which means you can easily adapt your applications using HttpSession.
+* Almost effortless clustered session implementation (sharing session across multiple nodes)
+* RESTful API support (Session ID in headers)
+
 
 First, we need to create a REDIS instance. If you don't have one, you can easily and quickly create a docker container for it. [Official REDIS Docker Image](https://hub.docker.com/_/redis/)
 
