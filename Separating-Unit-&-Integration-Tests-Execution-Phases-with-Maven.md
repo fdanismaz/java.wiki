@@ -43,6 +43,8 @@ You may want to run your unit and integration tests in different phases. If you 
 </build>
 ```
 
+**NOTICE!** In this configuration, we defined a rule: The filename of our integration test classes should match the `...IntegrationTest.java`
+
 With this configuration:
 * `mvn verify` : Will run both unit and integration tests
 * `mvn verify -DskipTests` : Will skip failsafe plugin tests - your unit tests in this case
