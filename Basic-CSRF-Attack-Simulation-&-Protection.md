@@ -4,8 +4,6 @@ Tech Stack:
 * spring-boot
 * spring-mvc
 * spring-security
-* log4j2 (slf4j impl)
-* project lombok
 
 ## Problems Solved
 * CSRF Protection with Spring Security
@@ -240,5 +238,11 @@ into
     <input type="submit" value="Transfer Money">
 </form>
 ```
-Now, restart 
+Now, restart your applications and execute the same test scenario again. You will see that you will be able to use your actual application successfully but this time you will get an error when you click on the Tricky button.
 
+### But, what is the difference?
+Open your actual application and inspect the account.html in the browser. You should see an hidden element like below in the `<form>` element:
+```
+<input type="hidden" name="_csrf" value="c621d314-e95f-4955-b4cb-355a00bc4464">
+```
+Definitely, we didn't put any HTML code like this into our account.html. This is done during the server side rendering operation. There is no way, that the attacker app can know this UUID and can make a successful request to the actual application. 
