@@ -530,7 +530,7 @@ Test Steps:
 
 * Don't close your browser, restart the application and try to access the same resource again. This time you will be prompted for credentials and the execution flow will hit the breakpoint.
 
-You might ask that is that really a problem. Actually, it is. Think of a case that you want to scale your application up and down based on the load. Whenever a new instance of your application is created and the new requests are directed to that, a new different session will be created for each user.
+You might ask that is that really a problem. Actually, it is. Think of a case that you want to scale your application up and down based on the load. Whenever a new instance of your application is created and the new requests are directed to that instance, a new different session will be created for each user.
 
 What if we can share the session across applications?
 
