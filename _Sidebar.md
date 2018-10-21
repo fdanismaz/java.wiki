@@ -6,6 +6,6 @@
 * [Netflix Eureka with Spring Boot](/fdanismaz/java/wiki/Netflix-Eureka-with-Spring-Boot)
 * [Netflix Hystrix & Eureka with Redis Cache](/fdanismaz/java/wiki/Netflix-Hystrix-&-Eureka-with-Redis-Cache)
 * [Netflix Zuul](/fdanismaz/java/wiki/Spring-Cloud-Zuul)
-* [Authentication Types](/fdanismaz/java/wiki/Road-to-Stateless-Authentication)
+* [Authentication Types](/fdanismaz/java/wiki/Authentication-Types)
 * [Separating Unit & Integration Tests Execution Phases with Maven](/fdanismaz/java/wiki/Separating-Unit-&-Integration-Tests-Execution-Phases-with-Maven)
 * [Basic CSRF Attack Simulation & Protection](/fdanismaz/java/wiki/Basic-CSRF-Attack-Simulation-&-Protection)
