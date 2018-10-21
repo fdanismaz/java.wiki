@@ -1,4 +1,4 @@
-Source Folder: [stateless-auth](https://github.com/fdanismaz/java/tree/master/stateless-auth)
+Source Folder: [authentication](https://github.com/fdanismaz/java/tree/master/authentication)
 
 Tech Stack:
 * spring-boot
@@ -121,7 +121,7 @@ Source Folder: [simple-auth](https://github.com/fdanismaz/java/tree/master/state
 </dependency>
 ```
 
-Before proceeding, test your application and see what happens. You got unauthorized error, right?
+Before proceeding, test your application and see what happens. You got an unauthorized error, right?
 ```
 {
     "timestamp": "2018-10-07T10:12:32.111+0000",
@@ -530,7 +530,7 @@ Test Steps:
 
 * Don't close your browser, restart the application and try to access the same resource again. This time you will be prompted for credentials and the execution flow will hit the breakpoint.
 
-You might ask that is that really a problem. Actually it is. Think of a case that you want to scale your application up and down based on the load. Whenever a new instance of your application is created and the new requests are directed to that, a new different session will be created for each user.
+You might ask that is that really a problem. Actually, it is. Think of a case that you want to scale your application up and down based on the load. Whenever a new instance of your application is created and the new requests are directed to that, a new different session will be created for each user.
 
 What if we can share the session across applications?
 
@@ -544,7 +544,6 @@ Source Folder: [spring-session-auth](https://github.com/fdanismaz/java/tree/mast
 * Spring Session has seamless integration with HttpSession which means you can easily adapt your applications using HttpSession.
 * Almost effortless clustered session implementation (sharing session across multiple nodes)
 * RESTful API support (Session ID in headers)
-
 
 First, we need to create a REDIS instance. If you don't have one, you can easily and quickly create a docker container for it. [Official REDIS Docker Image](https://hub.docker.com/_/redis/)
 
@@ -592,4 +591,4 @@ Now we can test our application again:
 * Restart the application and reload the page in the browser. Notice that the browser will still not ask for your credentials this time because the session is still alive in REDIS.
 * Delete the relevant session keys from your redis instance and try to reload the page again. This time you will see that you are not authenticated.
 
-# 3. Stateless Authentication with JWT
+# 4. Stateless Authentication with JWT
