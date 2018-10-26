@@ -9,3 +9,4 @@
 * [Authentication Types](/fdanismaz/java/wiki/Authentication-Types)
 * [Separating Unit & Integration Tests Execution Phases with Maven](/fdanismaz/java/wiki/Separating-Unit-&-Integration-Tests-Execution-Phases-with-Maven)
 * [Basic CSRF Attack Simulation & Protection](/fdanismaz/java/wiki/Basic-CSRF-Attack-Simulation-&-Protection)
+* [Spring Batch](/fdanismaz/java/Spring-Batch)
