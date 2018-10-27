@@ -3,7 +3,6 @@ Source Folder: [spring-batch](https://github.com/fdanismaz/java/tree/master/spri
 Tech Stack:
 * spring-boot
 * spring-batch
-* mapstruct (for model transformation)
 * log4j2 (slf4j impl)
 * project lombok
 
