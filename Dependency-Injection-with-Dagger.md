@@ -5,7 +5,7 @@ Tech Stack:
 
 
 ## Very Lightweight Dependency Injection Framework - Dagger
-Spring Framework is a great library that comes in handy for many cases. It helps to solve many problems and lets you build a robust and more maintainable code. However, it is a little bit kind of heavy. If you intend to use Spring just for dependency injection, you may consider to use other lightweight IoC frameworks like Guice or Dagger.
+Spring Framework is a great library that comes in handy for many cases. It helps to solve many problems and lets you build a robust and more maintainable code. However, it is a little bit kind of heavy. If you intend to use Spring just for dependency injection, you may consider using other lightweight IoC frameworks like Guice or Dagger.
 
 For example, in a serverless architecture, your functions need to boot-up as fast as possible and the speed & memory usage matters as they cost money to you.
 
