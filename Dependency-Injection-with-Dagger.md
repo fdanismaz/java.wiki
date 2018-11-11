@@ -153,7 +153,7 @@ To make the dagger be aware of such module, we need to add it to the `modules` p
 ```
 @Singleton
 @Component(modules = SampleDaggerModule.class)
-public interface IoCConfig {
+public interface IoCContainer {
    ...
 }
 ```
