@@ -11,4 +11,4 @@
 * [Basic CSRF Attack Simulation & Protection](/fdanismaz/java/wiki/Basic-CSRF-Attack-Simulation-&-Protection)
 * [Spring Batch](/fdanismaz/java/wiki/Spring-Batch)
 * [Dagger](/fdanismaz/java/wiki/Dependency-Injection-with-Dagger)
-* [Concurrency with Java] (/fdanismaz/java/wiki/Concurrency-with-Java)
+* [Concurrency with Java](/fdanismaz/java/wiki/Concurrency-with-Java)
