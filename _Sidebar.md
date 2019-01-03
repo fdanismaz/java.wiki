@@ -12,3 +12,4 @@
 * [Spring Batch](/fdanismaz/java/wiki/Spring-Batch)
 * [Dagger](/fdanismaz/java/wiki/Dependency-Injection-with-Dagger)
 * [Concurrency with Java](/fdanismaz/java/wiki/Concurrency-with-Java)
+* [Swagger2 with Spring Boot](/fdanismaz/java/wiki/Swagger2-with-Spring-Boot)
