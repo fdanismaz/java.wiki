@@ -83,7 +83,9 @@ public ResponseEntity<Resources<Ticket>> list(
 	@PathVariable int customerId) {
         ...
 }
+```
 
+```
 @Data
 public class Ticket {
     @ApiModelProperty(notes = "The title of the ticket")
