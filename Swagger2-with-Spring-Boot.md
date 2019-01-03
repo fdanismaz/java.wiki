@@ -62,3 +62,33 @@ swagger.api.info.license.name=...
 swagger.api.info.license.url=...
 ```
 
+## Enrich Default Documentation
+Other than configuring the swagger, you don't need to do anything else for your API documentation to be created. However, you can enrich it if you want to with swagger annotations:
+
+* @ApiOperation
+* @ApiResponses
+* @ApiParam
+* @ApiModelProperty
+```
+@ApiOperation(value = "Get the list of the tickets related to a specific customer",
+	response = RestApiResponseBody.class)
+@ApiResponses(value = {
+	@ApiResponse(code = 200, message = "Successfully retrieved ticket list"),
+	@ApiResponse(code = 401, message = "You are not authorized to view the resources"),
+	@ApiResponse(code = 404, message = "Not found")
+})
+@GetMapping("/{customerId}")
+public ResponseEntity<Resources<Ticket>> list(
+ 	@ApiParam(value = "The ID of the customer", type = "int", defaultValue = "0", example = "1", required = true)
+	@PathVariable int customerId) {
+        ...
+}
+
+@Data
+public class Ticket {
+    @ApiModelProperty(notes = "The title of the ticket")
+    private String title;
+    ...
+}
+```
+
